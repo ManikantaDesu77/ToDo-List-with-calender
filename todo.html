@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Schedule Planner</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+
+    <section class="todo-module">
+        <div class="todo-container">
+            
+            <div class="calendar-panel">
+                <h2 class="panel-title">Schedule Planner</h2>
+                
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="cal-nav">&lt;</button>
+                        <h3 id="monthYearDisplay">March 2026</h3>
+                        <button id="nextMonth" class="cal-nav">&gt;</button>
+                    </div>
+                    <div class="calendar-days-row">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid">
+                        </div>
+                </div>
+
+                <div class="task-entry-box" id="taskEntryBox">
+                    <h3>Add New Task</h3>
+                    <input type="text" id="taskInput" placeholder="Enter task details..." autocomplete="off">
+                    <div class="task-controls">
+                        <select id="timeSelect">
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                            <option value="19:00">07:00 PM</option>
+                        </select>
+                        <button id="addTaskBtn">Save Task</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-panel">
+                <div class="timeline-header">
+                    <div class="header-text">
+                        <h2 id="selectedDateText">Select a Date</h2>
+                        <p><span id="dayTypeBadge" class="day-badge">Weekday</span> Hourly Breakdown</p>
+                    </div>
+                    
+                    <div class="task-filters">
+                        <button class="filter-btn active" id="filterAll" onclick="setFilter('all')">All</button>
+                        <button class="filter-btn" id="filterPending" onclick="setFilter('pending')">Pending</button>
+                        <button class="filter-btn" id="filterCompleted" onclick="setFilter('completed')">Completed</button>
+                    </div>
+                </div>
+                
+                <div class="hourly-scroll-area" id="hourlyTimeline">
+                    </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
